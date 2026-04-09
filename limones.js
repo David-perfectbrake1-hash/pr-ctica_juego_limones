@@ -96,6 +96,7 @@ function detectarPiso() {
     obtenerTexto("txtVidas", vidas);
     if (vidas === 0) {
       alert("Game Over 😭");
+      clearInterval(intervalo);
     }
   }
 }
@@ -114,6 +115,7 @@ function detectarAtrapado() {
   }
   if (puntaje === 10) {
     alert("Los Atrapaste, ahora haz Limonadas 🏆");
+    clearInterval(intervalo);
   }
 }
 
