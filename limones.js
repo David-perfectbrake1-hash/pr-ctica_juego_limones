@@ -17,6 +17,8 @@ let limonY = 15;
 
 let puntaje = 0;
 let vidas = 3;
+let velocidadCaida = 200;
+let intervalo;
 
 function colision() {
   let personajeDerecha = personajeX + ANCHO_PERSONAJE;
@@ -31,9 +33,8 @@ function colision() {
     limonAbajo > personajeY &&
     limonY < personajeAbajo
   ) {
-    puntaje += 1;
-    obtenerTexto("txtPuntaje", puntaje);
     limonAleatorio();
+    detectarAtrapado();
   }
 }
 
@@ -64,15 +65,10 @@ function dibujarEscena() {
   dibujarLimon();
 }
 
-let intervalo;
-
 function iniciarJuego() {
-  let velocidad = 100;
-
   limonAleatorio();
   dibujarEscena();
-
-  intervalo = setInterval(movimientoLimon, velocidad);
+  intervalo = setInterval(movimientoLimon, velocidadCaida);
 }
 
 function movimientoIzquierda() {
@@ -99,7 +95,29 @@ function detectarPiso() {
     limonAleatorio();
     obtenerTexto("txtVidas", vidas);
     if (vidas === 0) {
-      alert("La vida ya no te dara más Limones 😭");
+      alert("Game Over 😭");
     }
   }
+}
+
+function detectarAtrapado() {
+  puntaje += 1;
+  obtenerTexto("txtPuntaje", puntaje);
+
+  if (puntaje === 3) {
+    velocidadCaida -= 50;
+    reiniciarIntervalo();
+  }
+  if (puntaje === 6) {
+    velocidadCaida -= 50;
+    reiniciarIntervalo();
+  }
+  if (puntaje === 10) {
+    alert("Los Atrapaste, ahora haz Limonadas 🏆");
+  }
+}
+
+function reiniciarIntervalo() {
+  clearInterval(intervalo);
+  intervalo = setInterval(movimientoLimon, velocidadCaida);
 }
