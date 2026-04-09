@@ -20,24 +20,6 @@ let vidas = 3;
 let velocidadCaida = 200;
 let intervalo;
 
-function colision() {
-  let personajeDerecha = personajeX + ANCHO_PERSONAJE;
-  let personajeAbajo = personajeY + ALTURA_PERSONAJE;
-
-  let limonDerecha = limonX + ANCHO_LIMON;
-  let limonAbajo = limonY + ALTO_LIMON;
-
-  if (
-    limonDerecha > personajeX &&
-    limonX < personajeDerecha &&
-    limonAbajo > personajeY &&
-    limonY < personajeAbajo
-  ) {
-    limonAleatorio();
-    detectarAtrapado();
-  }
-}
-
 function dibujarSuelo() {
   ctx.fillStyle = "green";
   ctx.fillRect(0, canvas.height - ALTURA_SUELO, canvas.width, ALTURA_SUELO);
@@ -69,6 +51,43 @@ function iniciarJuego() {
   limonAleatorio();
   dibujarEscena();
   intervalo = setInterval(movimientoLimon, velocidadCaida);
+}
+
+function reiniciarJuego() {
+  clearInterval(intervalo);
+
+  puntaje = 0;
+  vidas = 3;
+  velocidadCaida = 200;
+
+  personajeX = canvas.width / 2 - ANCHO_PERSONAJE / 2;
+  personajeY = canvas.height - (ALTURA_SUELO + ALTURA_PERSONAJE);
+
+  limonAleatorio();
+
+  obtenerTexto("txtPuntaje", puntaje);
+  obtenerTexto("txtVidas", vidas);
+
+  dibujarEscena();
+  intervalo = setInterval(movimientoLimon, velocidadCaida);
+}
+
+function colision() {
+  let personajeDerecha = personajeX + ANCHO_PERSONAJE;
+  let personajeAbajo = personajeY + ALTURA_PERSONAJE;
+
+  let limonDerecha = limonX + ANCHO_LIMON;
+  let limonAbajo = limonY + ALTO_LIMON;
+
+  if (
+    limonDerecha > personajeX &&
+    limonX < personajeDerecha &&
+    limonAbajo > personajeY &&
+    limonY < personajeAbajo
+  ) {
+    limonAleatorio();
+    detectarAtrapado();
+  }
 }
 
 function movimientoIzquierda() {
