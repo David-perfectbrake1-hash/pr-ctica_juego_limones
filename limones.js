@@ -64,13 +64,15 @@ function dibujarEscena() {
   dibujarLimon();
 }
 
+let intervalo;
+
 function iniciarJuego() {
   let velocidad = 100;
 
   limonAleatorio();
   dibujarEscena();
 
-  setInterval(movimientoLimon, velocidad);
+  intervalo = setInterval(movimientoLimon, velocidad);
 }
 
 function movimientoIzquierda() {
@@ -86,12 +88,18 @@ function movimientoDerecha() {
 function movimientoLimon() {
   limonY += MOVIMIENTO;
 
+  detectarPiso();
+  colision();
+  dibujarEscena();
+}
+
+function detectarPiso() {
   if (limonY + ALTO_LIMON > canvas.height - ALTURA_SUELO) {
     vidas -= 1;
     limonAleatorio();
     obtenerTexto("txtVidas", vidas);
+    if (vidas === 0) {
+      alert("La vida ya no te dara más Limones 😭");
+    }
   }
-
-  colision();
-  dibujarEscena();
 }
