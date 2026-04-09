@@ -65,8 +65,12 @@ function dibujarEscena() {
 }
 
 function iniciarJuego() {
+  let velocidad = 100;
+
   limonAleatorio();
   dibujarEscena();
+
+  setInterval(movimientoLimon, velocidad);
 }
 
 function movimientoIzquierda() {
