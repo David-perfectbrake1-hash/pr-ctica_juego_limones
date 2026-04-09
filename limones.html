@@ -15,16 +15,18 @@
     
     <div class="panel">
       <p>Puntaje: <span id="txtPuntaje">0</span></p>
+      <p>Vidas: <span id="txtVidas">3</span></p>
     </div>
     <div class="botones">
-      <button>Izquierda</button>
-      <button>Derecha</button>
-      <button>Bajar estrella</button>
-      <button>Reiniciar</button>
+      <button  onclick="movimientoIzquierda();">Izquierda</button>
+      <button  onclick="movimientoDerecha();">Derecha</button>
+      <button  onclick="movimientoLimon();">Bajar estrella</button>
+      <button >Reiniciar</button>
     </div>
   </div>
 
   <!-- carga de Script -->
    <script src="limones.js"></script>
+   <script src="utils.js"></script>
 </body>
 </html>
