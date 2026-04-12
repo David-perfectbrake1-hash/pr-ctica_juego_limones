@@ -9,3 +9,8 @@ function obtenerTexto(idSpan, valor) {
   let component = document.getElementById(idSpan);
   component.textContent = valor;
 }
+
+function dibujarRectangulo(x, y, ancho, alto, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, ancho, alto);
+}

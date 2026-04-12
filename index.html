@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Atrapa Limones</title>
+    <link rel="stylesheet" href="limones.css" />
+  </head>
+  <body onload="iniciarJuego()">
+    <div class="contenedor">
+      <h1>Atrapa Limones</h1>
+      <p>Si del cielo te caen limones, ¡Atrápalos!</p>
+      <h2>Autor: Cristian Peña</h2>
+
+      <canvas id="canvas" width="600" height="400"></canvas>
+
+      <div class="panel">
+        <p>Puntaje: <span id="txtPuntaje">0</span></p>
+        <p>Vidas: <span id="txtVidas">3</span></p>
+      </div>
+      <div class="botones">
+        <button onclick="movimientoIzquierda()">Izquierda</button>
+        <button onclick="movimientoDerecha()">Derecha</button>
+        <button onclick="reiniciarJuego()">Reiniciar</button>
+      </div>
+    </div>
+
+    <!-- carga de Script -->
+    <script src="limones.js"></script>
+    <script src="utils.js"></script>
+  </body>
+</html>
