@@ -1,7 +1,8 @@
+
 let canvas = document.getElementById("canvas");
 let ctx = canvas.getContext("2d");
 
-const ALTURA_SUELO = 40;
+const ALTURA_SUELO = 30;
 const MOVIMIENTO = 10;
 
 const ALTURA_PERSONAJE = 80;
